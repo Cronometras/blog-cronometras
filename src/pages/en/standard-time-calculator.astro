@@ -1,0 +1,258 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import config from "@/config/config.json";
+
+const title = "Free online standard time calculator · Cronometras";
+const description =
+  "Calculate the standard time of an operation from the observed time, the pace rating and the applicable allowances. Instant result.";
+const canonical = `${config.site.base_url}/en/standard-time-calculator`;
+---
+
+<Base title={title} description={description} canonical_url={canonical}>
+  <Breadcrumb
+    items={[
+      { label: "Home", href: "/en" },
+      { label: "Standard time calculator" },
+    ]}
+  />
+
+  <section class="py-16">
+    <div class="container">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="badge badge-accent mb-4">Free resource</span>
+        <h1 class="mb-5 mt-2 text-4xl md:text-5xl font-bold">
+          Standard time <span class="text-accent">calculator</span>
+        </h1>
+        <p class="text-lg text-text-secondary">
+          Get the standard time of an operation from the observed time, the
+          pace rating and the applicable allowances. Enter your data and see
+          the result instantly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 bg-gray-50">
+    <div class="container">
+      <div class="mx-auto max-w-5xl bg-white rounded-2xl shadow-lg border border-gray-100 p-6 md:p-10">
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Inputs -->
+          <div>
+            <h2 class="text-2xl font-bold mb-6">Operation data</h2>
+            <div class="space-y-5">
+              <div>
+                <label for="to" class="block text-sm font-medium text-gray-700 mb-1">Observed time per unit (min)</label>
+                <input id="to" type="number" min="0.01" step="0.01" value="1" class="w-full px-4 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                <p class="mt-1 text-xs text-gray-500">Average measured time per unit produced.</p>
+              </div>
+              <div>
+                <label for="valoracion" class="block text-sm font-medium text-gray-700 mb-1">Pace rating (%)</label>
+                <input id="valoracion" type="number" min="50" max="200" step="1" value="100" class="w-full px-4 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                <p class="mt-1 text-xs text-gray-500">100 % means normal pace. The percentage is set by the technician rating the observed work.</p>
+              </div>
+              <div>
+                <p class="block text-sm font-medium text-gray-700 mb-2">Applicable allowances (%)</p>
+                <div class="grid grid-cols-3 gap-3">
+                  <div>
+                    <label for="fatiga" class="block text-xs text-gray-600 mb-1">Fatigue</label>
+                    <input id="fatiga" type="number" min="0" step="0.5" value="0" class="w-full px-3 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                  </div>
+                  <div>
+                    <label for="personales" class="block text-xs text-gray-600 mb-1">Personal needs</label>
+                    <input id="personales" type="number" min="0" step="0.5" value="0" class="w-full px-3 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                  </div>
+                  <div>
+                    <label for="contingencias" class="block text-xs text-gray-600 mb-1">Contingencies</label>
+                    <input id="contingencias" type="number" min="0" step="0.5" value="0" class="w-full px-3 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                  </div>
+                </div>
+                <p class="mt-2 text-xs text-gray-500">Apply the allowances that fit your process. Leave them at 0 if none apply.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capture + results -->
+          <div>
+            <div id="lead-gate" class="bg-gradient-primary text-white rounded-2xl p-6">
+              <p class="text-sm text-white/80 mb-4">Enter your company and professional email to see the full calculation.</p>
+              <form id="lead-form" class="space-y-2">
+                <input type="text" id="lead-empresa" required placeholder="Company" maxlength="200" autocomplete="organization" class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/40" />
+                <input type="email" id="lead-email" required placeholder="Professional email" autocomplete="email" class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/40" />
+                <button type="submit" id="lead-btn" class="w-full px-5 py-2.5 bg-white text-primary rounded-lg font-semibold hover:bg-white/90 transition-colors disabled:opacity-50">Calculate</button>
+              </form>
+              <div id="lead-status" class="mt-2 text-xs"></div>
+              <p class="text-xs text-white/50 mt-3">We use your details only to identify you as an interested professional. We do not share them. <a href="/en/privacy" class="underline hover:text-white/80">Privacy policy</a></p>
+            </div>
+
+            <div id="resultados" class="hidden">
+              <div class="bg-gray-50 rounded-2xl p-6">
+                <h2 class="text-2xl font-bold mb-6">Result</h2>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Normal time</div>
+                    <div id="tn-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">With the pace rating applied</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Total allowances</div>
+                    <div id="total-sup-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">Sum of the ones entered</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Standard time</div>
+                    <div id="ts-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">Per unit produced</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Production rate</div>
+                    <div id="ph-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">Units per hour</div>
+                  </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">Indicative calculation. The times used to plan production, costs or staffing are set from a full work study.</p>
+                <a href="/es/estudio-metodos-tiempos" class="btn btn-primary mt-4 inline-block">View the time study service</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl font-bold mb-8 text-center">How it is calculated</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+          {[
+            { n: 1, t: "Observed time", d: "The average time the operator takes to produce one unit, measured from the study readings." },
+            { n: 2, t: "Pace rating", d: "The technician compares the observed pace with the normal pace and assigns a percentage." },
+            { n: 3, t: "Allowances", d: "The allowances that apply to the process are added: fatigue, personal needs and contingencies." },
+            { n: 4, t: "Standard time", d: "The result is the time per unit used as the reference for production planning." },
+          ].map((s) => (
+            <div class="bg-white rounded-xl shadow-md p-6 text-center">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white font-bold text-xl mb-4">{s.n}</div>
+              <h3 class="font-bold mb-2">{s.t}</h3>
+              <p class="text-sm text-gray-600">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gradient-to-br from-primary/5 to-accent/5 border-y border-primary/10">
+    <div class="container">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold mb-4">Need the full study?</h2>
+        <p class="text-text-secondary mb-6">
+          If you would rather have a technical team time your operation and
+          deliver a report ready to present, Cronometras carries out the time
+          and methods study from a video.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="/es/estudio-metodos-tiempos" class="btn btn-primary">View the study service</a>
+          <a href="/en/contact" class="btn btn-primary-outline">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ LEADS_API_URL: "https://leads.prodcont.com/api/leads" }}>
+  // Plain JS only (Astro inlines this script without compiling TS).
+  const toInput = document.getElementById("to");
+  const valoracionInput = document.getElementById("valoracion");
+  const fatigaInput = document.getElementById("fatiga");
+  const personalesInput = document.getElementById("personales");
+  const contingenciasInput = document.getElementById("contingencias");
+
+  const tnOut = document.getElementById("tn-out");
+  const tsOut = document.getElementById("ts-out");
+  const phOut = document.getElementById("ph-out");
+  const totalSupOut = document.getElementById("total-sup-out");
+
+  function calcular() {
+    const to = Math.max(0, parseFloat(toInput.value) || 0);
+    const valoracion = parseFloat(valoracionInput.value) || 100;
+    const fatiga = Math.max(0, parseFloat(fatigaInput.value) || 0);
+    const personales = Math.max(0, parseFloat(personalesInput.value) || 0);
+    const contingencias = Math.max(0, parseFloat(contingenciasInput.value) || 0);
+
+    const totalSup = fatiga + personales + contingencias;
+    const tn = (to * valoracion) / 100;
+    const factor = 1 + totalSup / 100;
+    const ts = tn * factor;
+
+    tnOut.textContent = `${tn.toFixed(2)} min`;
+    totalSupOut.textContent = `${totalSup.toFixed(1)} %`;
+    tsOut.textContent = `${ts.toFixed(2)} min`;
+    phOut.textContent = ts > 0 ? `${(60 / ts).toFixed(1)} units/h` : "—";
+  }
+
+  // Results gate: nothing is calculated or shown until email + company are captured
+  let desbloqueado = false;
+
+  [toInput, valoracionInput, fatigaInput, personalesInput, contingenciasInput].forEach((el) => {
+    el.addEventListener("input", () => { if (desbloqueado) calcular(); });
+    el.addEventListener("change", () => { if (desbloqueado) calcular(); });
+  });
+
+  const leadForm = document.getElementById("lead-form");
+  const leadEmail = document.getElementById("lead-email");
+  const leadEmpresa = document.getElementById("lead-empresa");
+  const leadBtn = document.getElementById("lead-btn");
+  const leadStatus = document.getElementById("lead-status");
+
+  leadForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = leadEmail.value.trim();
+    const empresa = leadEmpresa ? leadEmpresa.value.trim() : "";
+    if (!email || !empresa) return;
+
+    leadBtn.disabled = true;
+    leadBtn.textContent = "Calculating...";
+    leadStatus.textContent = "";
+    leadStatus.className = "mt-2 text-xs text-white/70";
+
+    try {
+      const resp = await fetch(LEADS_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          source: "blog-cronometras-calculadora",
+          empresa: empresa || undefined,
+          context: {
+            lang: "en",
+            pagina: "standard-time-calculator",
+            to: parseFloat(toInput.value),
+            valoracion: parseFloat(valoracionInput.value),
+            fatiga: parseFloat(fatigaInput.value),
+            personales: parseFloat(personalesInput.value),
+            contingencias: parseFloat(contingenciasInput.value),
+          },
+        }),
+      });
+
+      if (resp.ok) {
+        desbloqueado = true;
+        const gate = document.getElementById("lead-gate");
+        const resultados = document.getElementById("resultados");
+        if (gate) gate.classList.add("hidden");
+        if (resultados) resultados.classList.remove("hidden");
+        calcular();
+      } else {
+        const err = await resp.json().catch(() => ({}));
+        throw new Error(err.error || "Server error");
+      }
+    } catch (err) {
+      leadStatus.textContent = `✗ ${(err && err.message) || "Could not complete the registration. Please try again."}`;
+      leadStatus.className = "mt-2 text-xs text-rose-300";
+    } finally {
+      leadBtn.disabled = false;
+      leadBtn.textContent = "Calculate";
+    }
+  });
+</script>

@@ -91,6 +91,41 @@ function extractDescription(content: string): string {
     return 'Artículo sobre cronometraje industrial y productividad.';
 }
 
+// Detect the content language (keyword heuristic + ratio).
+function isEnglishContent(text: string): boolean {
+    const englishHints = (text.match(/\b(the|and|with|for|from|time|motion|study|work|standard|operator|process|industrial)\b/gi) || []).length;
+    const spanishHints = (text.match(/\b(estudio|tiempos|métodos|operario|proceso|industrial|trabajo|para|desde)\b/gi) || []).length;
+    return englishHints > spanishHints && englishHints >= 6;
+}
+
+// CTA to the standard-time calculator (lead-gate, 2026-11-30).
+// Idempotent: skipped when the content already links to the calculator.
+function appendCalcCta(text: string, isEnglish: boolean): string {
+    if (/calculadora-tiempo-estandar|standard-time-calculator/.test(text)) return text;
+    if (isEnglish) {
+        return text + `
+
+---
+
+### Free standard-time calculator
+
+Get the standard time of your operation from the observed time, the pace rating and the applicable allowances.
+
+[Try the standard-time calculator](/en/standard-time-calculator)
+`;
+    }
+    return text + `
+
+---
+
+### Calculadora de tiempo estándar gratuita
+
+Obtén el tiempo estándar de tu operación a partir del tiempo observado, la valoración del ritmo y los suplementos aplicables.
+
+[Probar la calculadora de tiempo estándar](/es/calculadora-tiempo-estandar)
+`;
+}
+
 // Process CTAs in content
 function processCTAs(content: string): string {
     let processedContent = content;
@@ -105,7 +140,7 @@ function processCTAs(content: string): string {
         '<div class="cta-box my-8 p-6 bg-gradient-to-r from-accent/10 to-accent/5 border-l-4 border-accent rounded-r-lg"><p class="font-semibold mb-2">¡Actúa ahora!</p><a href="#demo" class="cta-link inline-block px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors cursor-pointer" onclick="if(typeof window.openRequestDemoModal === \'function\') { window.openRequestDemoModal(); return false; }">$1</a></div>'
     );
 
-    return processedContent;
+    return appendCalcCta(processedContent, isEnglishContent(processedContent));
 }
 
 // Convert Markdown to HTML

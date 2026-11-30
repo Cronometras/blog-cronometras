@@ -1,0 +1,258 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import config from "@/config/config.json";
+
+const title = "Calculadora de tiempo estándar online y gratuita · Cronometras";
+const description =
+  "Calcula el tiempo estándar de una operación a partir del tiempo observado, la valoración del ritmo y los suplementos aplicables. Resultado al instante.";
+const canonical = `${config.site.base_url}/es/calculadora-tiempo-estandar`;
+---
+
+<Base title={title} description={description} canonical_url={canonical}>
+  <Breadcrumb
+    items={[
+      { label: "Inicio", href: "/es" },
+      { label: "Calculadora de tiempo estándar" },
+    ]}
+  />
+
+  <section class="py-16">
+    <div class="container">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="badge badge-accent mb-4">Recurso gratuito</span>
+        <h1 class="mb-5 mt-2 text-4xl md:text-5xl font-bold">
+          Calculadora de <span class="text-accent">tiempo estándar</span>
+        </h1>
+        <p class="text-lg text-text-secondary">
+          Obtén el tiempo estándar de una operación a partir del tiempo
+          observado, la valoración del ritmo y los suplementos aplicables.
+          Introduce tus datos y consulta el resultado al instante.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 bg-gray-50">
+    <div class="container">
+      <div class="mx-auto max-w-5xl bg-white rounded-2xl shadow-lg border border-gray-100 p-6 md:p-10">
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Datos de entrada -->
+          <div>
+            <h2 class="text-2xl font-bold mb-6">Datos de la operación</h2>
+            <div class="space-y-5">
+              <div>
+                <label for="to" class="block text-sm font-medium text-gray-700 mb-1">Tiempo observado por unidad (min)</label>
+                <input id="to" type="number" min="0.01" step="0.01" value="1" class="w-full px-4 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                <p class="mt-1 text-xs text-gray-500">Tiempo medio medido por unidad producida.</p>
+              </div>
+              <div>
+                <label for="valoracion" class="block text-sm font-medium text-gray-700 mb-1">Valoración del ritmo (%)</label>
+                <input id="valoracion" type="number" min="50" max="200" step="1" value="100" class="w-full px-4 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                <p class="mt-1 text-xs text-gray-500">100 % equivale al ritmo normal. El porcentaje lo fija el técnico que valora el trabajo observado.</p>
+              </div>
+              <div>
+                <p class="block text-sm font-medium text-gray-700 mb-2">Suplementos aplicables (%)</p>
+                <div class="grid grid-cols-3 gap-3">
+                  <div>
+                    <label for="fatiga" class="block text-xs text-gray-600 mb-1">Fatiga</label>
+                    <input id="fatiga" type="number" min="0" step="0.5" value="0" class="w-full px-3 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                  </div>
+                  <div>
+                    <label for="personales" class="block text-xs text-gray-600 mb-1">Necesidades personales</label>
+                    <input id="personales" type="number" min="0" step="0.5" value="0" class="w-full px-3 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                  </div>
+                  <div>
+                    <label for="contingencias" class="block text-xs text-gray-600 mb-1">Contingencias</label>
+                    <input id="contingencias" type="number" min="0" step="0.5" value="0" class="w-full px-3 py-2 border rounded-lg focus:ring-accent focus:border-accent border-gray-300" />
+                  </div>
+                </div>
+                <p class="mt-2 text-xs text-gray-500">Aplica los suplementos que correspondan a tu proceso. Si no procede ninguno, déjalos en 0.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Captura + resultados -->
+          <div>
+            <div id="lead-gate" class="bg-gradient-primary text-white rounded-2xl p-6">
+              <p class="text-sm text-white/80 mb-4">Introduce tu empresa y tu email profesional para ver el cálculo completo.</p>
+              <form id="lead-form" class="space-y-2">
+                <input type="text" id="lead-empresa" required placeholder="Empresa" maxlength="200" autocomplete="organization" class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/40" />
+                <input type="email" id="lead-email" required placeholder="Email profesional" autocomplete="email" class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/40" />
+                <button type="submit" id="lead-btn" class="w-full px-5 py-2.5 bg-white text-primary rounded-lg font-semibold hover:bg-white/90 transition-colors disabled:opacity-50">Calcular</button>
+              </form>
+              <div id="lead-status" class="mt-2 text-xs"></div>
+              <p class="text-xs text-white/50 mt-3">Usamos tus datos solo para identificarte como profesional interesado. No los compartimos. <a href="/es/privacy" class="underline hover:text-white/80">Política de privacidad</a></p>
+            </div>
+
+            <div id="resultados" class="hidden">
+              <div class="bg-gray-50 rounded-2xl p-6">
+                <h2 class="text-2xl font-bold mb-6">Resultado</h2>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Tiempo normal</div>
+                    <div id="tn-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">Con la valoración del ritmo aplicada</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Suplementos totales</div>
+                    <div id="total-sup-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">Suma de los indicados</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Tiempo estándar</div>
+                    <div id="ts-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">Por unidad producida</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 border border-gray-100">
+                    <div class="text-xs text-gray-500 uppercase tracking-wide mb-1">Ritmo de producción</div>
+                    <div id="ph-out" class="text-2xl font-extrabold text-accent">—</div>
+                    <div class="text-xs text-gray-500 mt-1">Unidades por hora</div>
+                  </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">Cálculo orientativo. Los tiempos que se usan para planificar producción, costes o plantilla se fijan a partir de un estudio del trabajo completo.</p>
+                <a href="/es/estudio-metodos-tiempos" class="btn btn-primary mt-4 inline-block">Ver el estudio de métodos y tiempos</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl font-bold mb-8 text-center">Cómo se calcula</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+          {[
+            { n: 1, t: "Tiempo observado", d: "El tiempo medio que tarda el operario en producir una unidad, medido sobre las tomas del estudio." },
+            { n: 2, t: "Valoración del ritmo", d: "El técnico compara el ritmo observado con el ritmo normal y le asigna un porcentaje." },
+            { n: 3, t: "Suplementos", d: "Se añaden los suplementos aplicables al proceso: fatiga, necesidades personales y contingencias." },
+            { n: 4, t: "Tiempo estándar", d: "El resultado es el tiempo por unidad que sirve de referencia para planificar la producción." },
+          ].map((s) => (
+            <div class="bg-white rounded-xl shadow-md p-6 text-center">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white font-bold text-xl mb-4">{s.n}</div>
+              <h3 class="font-bold mb-2">{s.t}</h3>
+              <p class="text-sm text-gray-600">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gradient-to-br from-primary/5 to-accent/5 border-y border-primary/10">
+    <div class="container">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold mb-4">¿Necesitas el estudio completo?</h2>
+        <p class="text-text-secondary mb-6">
+          Si prefieres que un equipo técnico tome los tiempos de tu operación y
+          te entregue el informe listo para presentar, en Cronometras hacemos el
+          estudio de métodos y tiempos a partir de un vídeo.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="/es/estudio-metodos-tiempos" class="btn btn-primary">Ver el servicio de estudio</a>
+          <a href="/es/contact" class="btn btn-primary-outline">Contactar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ LEADS_API_URL: "https://leads.prodcont.com/api/leads" }}>
+  // JS puro (sin TypeScript): Astro inlinea este script sin compilar TS.
+  const toInput = document.getElementById("to");
+  const valoracionInput = document.getElementById("valoracion");
+  const fatigaInput = document.getElementById("fatiga");
+  const personalesInput = document.getElementById("personales");
+  const contingenciasInput = document.getElementById("contingencias");
+
+  const tnOut = document.getElementById("tn-out");
+  const tsOut = document.getElementById("ts-out");
+  const phOut = document.getElementById("ph-out");
+  const totalSupOut = document.getElementById("total-sup-out");
+
+  function calcular() {
+    const to = Math.max(0, parseFloat(toInput.value) || 0);
+    const valoracion = parseFloat(valoracionInput.value) || 100;
+    const fatiga = Math.max(0, parseFloat(fatigaInput.value) || 0);
+    const personales = Math.max(0, parseFloat(personalesInput.value) || 0);
+    const contingencias = Math.max(0, parseFloat(contingenciasInput.value) || 0);
+
+    const totalSup = fatiga + personales + contingencias;
+    const tn = (to * valoracion) / 100;
+    const factor = 1 + totalSup / 100;
+    const ts = tn * factor;
+
+    tnOut.textContent = `${tn.toFixed(2)} min`;
+    totalSupOut.textContent = `${totalSup.toFixed(1)} %`;
+    tsOut.textContent = `${ts.toFixed(2)} min`;
+    phOut.textContent = ts > 0 ? `${(60 / ts).toFixed(1)} ud/h` : "—";
+  }
+
+  // Gate de resultados: solo se calcula y muestra tras capturar email + empresa
+  let desbloqueado = false;
+
+  [toInput, valoracionInput, fatigaInput, personalesInput, contingenciasInput].forEach((el) => {
+    el.addEventListener("input", () => { if (desbloqueado) calcular(); });
+    el.addEventListener("change", () => { if (desbloqueado) calcular(); });
+  });
+
+  const leadForm = document.getElementById("lead-form");
+  const leadEmail = document.getElementById("lead-email");
+  const leadEmpresa = document.getElementById("lead-empresa");
+  const leadBtn = document.getElementById("lead-btn");
+  const leadStatus = document.getElementById("lead-status");
+
+  leadForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = leadEmail.value.trim();
+    const empresa = leadEmpresa ? leadEmpresa.value.trim() : "";
+    if (!email || !empresa) return;
+
+    leadBtn.disabled = true;
+    leadBtn.textContent = "Calculando...";
+    leadStatus.textContent = "";
+    leadStatus.className = "mt-2 text-xs text-white/70";
+
+    try {
+      const resp = await fetch(LEADS_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          source: "blog-cronometras-calculadora",
+          empresa: empresa || undefined,
+          context: {
+            lang: "es",
+            pagina: "calculadora-tiempo-estandar",
+            to: parseFloat(toInput.value),
+            valoracion: parseFloat(valoracionInput.value),
+            fatiga: parseFloat(fatigaInput.value),
+            personales: parseFloat(personalesInput.value),
+            contingencias: parseFloat(contingenciasInput.value),
+          },
+        }),
+      });
+
+      if (resp.ok) {
+        desbloqueado = true;
+        const gate = document.getElementById("lead-gate");
+        const resultados = document.getElementById("resultados");
+        if (gate) gate.classList.add("hidden");
+        if (resultados) resultados.classList.remove("hidden");
+        calcular();
+      } else {
+        const err = await resp.json().catch(() => ({}));
+        throw new Error(err.error || "Error en el servidor");
+      }
+    } catch (err) {
+      leadStatus.textContent = `✗ ${(err && err.message) || "No se pudo completar el registro. Inténtalo de nuevo."}`;
+      leadStatus.className = "mt-2 text-xs text-rose-300";
+    } finally {
+      leadBtn.disabled = false;
+      leadBtn.textContent = "Calcular";
+    }
+  });
+</script>

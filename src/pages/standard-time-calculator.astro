@@ -1,0 +1,8 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+import RedirectPage from '@/components/core/RedirectPage.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const redirectUrl = lang === 'en' ? '/en/standard-time-calculator' : '/es/calculadora-tiempo-estandar';
+---
+<RedirectPage target={redirectUrl} lang={lang} />

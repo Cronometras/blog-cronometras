@@ -100,6 +100,41 @@ function extractCategory(article: FirestoreArticle): string {
     return 'General';
 }
 
+// Detecta el idioma del contenido (heurística de palabras clave + ratio).
+function isEnglishContent(text: string): boolean {
+    const englishHints = (text.match(/\b(the|and|with|for|from|time|motion|study|work|standard|operator|process|industrial)\b/gi) || []).length;
+    const spanishHints = (text.match(/\b(estudio|tiempos|métodos|operario|proceso|industrial|trabajo|para|desde)\b/gi) || []).length;
+    return englishHints > spanishHints && englishHints >= 6;
+}
+
+// CTA a la calculadora de tiempo estándar (lead-gate, 2026-11-30).
+// Idempotencia: si el contenido ya enlaza a la calculadora, no se añade.
+function appendCalcCta(text: string, isEnglish: boolean): string {
+    if (/calculadora-tiempo-estandar|standard-time-calculator/.test(text)) return text;
+    if (isEnglish) {
+        return text + `
+
+---
+
+### Free standard-time calculator
+
+Get the standard time of your operation from the observed time, the pace rating and the applicable allowances.
+
+[Try the standard-time calculator](/en/standard-time-calculator)
+`;
+    }
+    return text + `
+
+---
+
+### Calculadora de tiempo estándar gratuita
+
+Obtén el tiempo estándar de tu operación a partir del tiempo observado, la valoración del ritmo y los suplementos aplicables.
+
+[Probar la calculadora de tiempo estándar](/es/calculadora-tiempo-estandar)
+`;
+}
+
 function processCTAs(content: string): string {
     const processedContent = content.replace(
         /\[([^\]]*(?:Demo|Prueba|Solicitar|Accede|Contacta)[^\]]*)\]/gi,
@@ -110,16 +145,14 @@ function processCTAs(content: string): string {
         '<div class="cta-box my-8 p-6 bg-gradient-to-r from-accent/10 to-accent/5 border-l-4 border-accent rounded-r-lg"><p class="font-semibold mb-2">¡Actúa ahora!</p><a href="#demo" class="cta-link inline-block px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors cursor-pointer" onclick="if(typeof window.openRequestDemoModal === \'function\') { window.openRequestDemoModal(); return false; }">$1</a></div>'
     );
 
+    const isEnglish = isEnglishContent(withFinalCta);
+    const withCalcCta = appendCalcCta(withFinalCta, isEnglish);
+
     // CTA fijo al estudio de 800 € (Micaot 2026-08-31).
     // Detectamos si el contenido ya menciona el precio del estudio para no duplicar.
     if (!/estudio desde 800 €/i.test(withFinalCta) && !/study from €800/i.test(withFinalCta)) {
-        // Si el artículo parece estar en inglés (palabras clave + ratio), usamos la versión EN.
-        const englishHints = (withFinalCta.match(/\b(the|and|with|for|from|time|motion|study|work|standard|operator|process|industrial)\b/gi) || []).length;
-        const spanishHints = (withFinalCta.match(/\b(estudio|tiempos|métodos|operario|proceso|industrial|trabajo|para|desde)\b/gi) || []).length;
-        const isEnglish = englishHints > spanishHints && englishHints >= 6;
-
         if (isEnglish) {
-            return withFinalCta + `
+            return withCalcCta + `
 
 ---
 
@@ -130,7 +163,7 @@ If you prefer to outsource it, Cronometras delivers a complete time and motion s
 [👉 Request the study from €800](/es/estudio-metodos-tiempos) · [More about Cronometras](https://cronometras.com/en)
 `;
         }
-        return withFinalCta + `
+        return withCalcCta + `
 
 ---
 
@@ -141,7 +174,7 @@ Si prefieres externalizarlo, en Cronometras entregamos un estudio de métodos y 
 [👉 Solicita el estudio desde 800 €](/es/estudio-metodos-tiempos) · [Más información sobre Cronometras](https://cronometras.com/es)
 `;
     }
-    return withFinalCta;
+    return withCalcCta;
 }
 
 function transformToBlogPost(article: FirestoreArticle, lang: 'es' | 'en'): BlogPost {

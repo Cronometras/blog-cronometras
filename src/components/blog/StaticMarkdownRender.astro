@@ -10,6 +10,34 @@ interface Props {
 const { content, lang = 'es' } = Astro.props;
 
 // Same processing as DynamicFirestorePost.tsx (client-side) to maintain consistency
+// CTA a la calculadora de tiempo estándar (lead-gate, 2026-11-30).
+// Idempotencia: si el contenido ya enlaza a la calculadora, no se añade.
+function appendCalcCta(text: string, isEnglish: boolean): string {
+  if (/calculadora-tiempo-estandar|standard-time-calculator/.test(text)) return text;
+  if (isEnglish) {
+    return text + `
+
+---
+
+### Free standard-time calculator
+
+Get the standard time of your operation from the observed time, the pace rating and the applicable allowances.
+
+[Try the standard-time calculator](/en/standard-time-calculator)
+`;
+  }
+  return text + `
+
+---
+
+### Calculadora de tiempo estándar gratuita
+
+Obtén el tiempo estándar de tu operación a partir del tiempo observado, la valoración del ritmo y los suplementos aplicables.
+
+[Probar la calculadora de tiempo estándar](/es/calculadora-tiempo-estandar)
+`;
+}
+
 function processCTAs(content: string): string {
   let processedContent = content;
 
@@ -23,12 +51,14 @@ function processCTAs(content: string): string {
     '<div class="cta-box my-8 p-6 bg-gradient-to-r from-accent/10 to-accent/5 border-l-4 border-accent rounded-r-lg"><p class="font-semibold mb-2">¡Actúa ahora!</p><a href="#demo" class="cta-link inline-block px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent-dark transition-colors cursor-pointer">$1</a></div>'
   );
 
+  const useEnglish = lang === 'en';
+  const withCalcCta = appendCalcCta(processedContent, useEnglish);
+
   // CTA fijo al estudio de 800 € (ProdCont 2026-08-31).
   // No añadir si ya está presente en el contenido.
   if (!/estudio desde 800 €/i.test(processedContent) && !/study from €800/i.test(processedContent)) {
-    const useEnglish = lang === 'en';
     if (useEnglish) {
-      return processedContent + `
+      return withCalcCta + `
 
 ---
 
@@ -39,7 +69,7 @@ If you prefer to outsource it, Cronometras delivers a complete time and motion s
 [👉 Request the study from €800](/es/estudio-metodos-tiempos) · [More about Cronometras](https://cronometras.com/en)
 `;
     }
-    return processedContent + `
+    return withCalcCta + `
 
 ---
 
@@ -51,7 +81,7 @@ Si prefieres externalizarlo, en Cronometras entregamos un estudio de métodos y 
 `;
   }
 
-  return processedContent;
+  return withCalcCta;
 }
 
 function removeFirstH1(markdown: string): string {
