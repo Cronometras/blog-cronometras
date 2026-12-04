@@ -74,6 +74,43 @@ const experimentBanner = { ...banner, content:
   <!-- testimonial OCULTO (2026-06-12): bloquear reactivando las 2 líneas siguientes.
   <Testimonial testimonial={testimonial} />
   -->
+  <!-- Objeciones reales antes del CTA: las dudas que frenan la decisión, con enlaces al contenido del propio sitio -->
+  <section class="py-16">
+    <div class="container">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl font-bold mb-8 text-center">Antes de decidirte, resolvemos tus dudas</h2>
+        <div class="space-y-4">
+          <details class="bg-white rounded-xl shadow-md p-6">
+            <summary class="font-bold cursor-pointer">¿Y si en mi equipo nadie sabe hacer estudios de tiempos?</summary>
+            <p class="mt-3 text-gray-600">
+              No necesitas experiencia previa: la app te guía paso a paso y te muestra las tomas restantes según la variabilidad de tus propios datos. Y si prefieres delegarlo, nuestro equipo realiza el estudio por ti con el <a href="/es/estudio-metodos-tiempos" class="text-accent hover:underline">Estudio de Métodos y Tiempos desde 800 €</a>. Para empezar por tu cuenta, sigue la <a href="/es/blog/guia-paso-a-paso-como-realizar-un-estudio-de-tiempos-y-movimientos-eficaz" class="text-accent hover:underline">guía paso a paso del estudio de tiempos</a>.
+            </p>
+          </details>
+          <details class="bg-white rounded-xl shadow-md p-6">
+            <summary class="font-bold cursor-pointer">¿Cuántas tomas necesito para que el estudio sea fiable?</summary>
+            <p class="mt-3 text-gray-600">
+              No hay un número fijo de tomas. La aplicación implementa un sistema de cálculo del número de observaciones necesario para una fiabilidad del 95 % en el tiempo estándar, en función de la variabilidad de los tiempos registrados; la fiabilidad completa del estudio depende también del método, el técnico y las condiciones observadas. Más detalle en <a href="/es/blog/numero-de-observaciones-a-realizar-en-un-cronometraje-industrial" class="text-accent hover:underline">número de observaciones en un cronometraje industrial</a>.
+            </p>
+          </details>
+          <details class="bg-white rounded-xl shadow-md p-6">
+            <summary class="font-bold cursor-pointer">¿Cuánto cuesta?</summary>
+            <p class="mt-3 text-gray-600">
+              Depende de lo que necesites. La app se contrata por licencia anual para tu equipo y no tenemos un precio publicado: consúltanos y te preparamos una propuesta sin compromiso. Si lo que necesitas es un estudio puntual hecho por nosotros, la tarifa cerrada es de 800 € + IVA, con informe en PDF, Excel y JSON en 5 días hábiles: <a href="/es/estudio-metodos-tiempos" class="text-accent hover:underline">Estudio de Métodos y Tiempos</a>.
+            </p>
+          </details>
+          <details class="bg-white rounded-xl shadow-md p-6">
+            <summary class="font-bold cursor-pointer">¿Y si mi proceso no es repetitivo o trabajo con máquinas?</summary>
+            <p class="mt-3 text-gray-600">
+              La app cubre esos casos: <a href="/es/continuous" class="text-accent hover:underline">cronometraje continuo</a> para operaciones no cíclicas o de larga duración, <a href="/es/machine" class="text-accent hover:underline">elementos de máquina</a> para medir por separado el trabajo manual y el tiempo automático, y el <a href="/es/saturation" class="text-accent hover:underline">estudio de saturación de operario y máquina</a> con dos cronómetros marcha/parada.
+            </p>
+          </details>
+        </div>
+        <p class="mt-6 text-center text-sm text-gray-600">
+          ¿Te queda alguna duda? Consulta las <a href="/es/faq" class="text-accent hover:underline">preguntas frecuentes</a> o <a href="/es/contact" class="text-accent hover:underline">escríbenos</a>.
+        </p>
+      </div>
+    </div>
+  </section>
   <!-- call to action -->
   <Cta {...call_to_action} />
 
