@@ -2,9 +2,9 @@
 lang: es
 
 banner:
-  title: '<span class="text-accent">CRONOMETRAS</span>: Optimiza tu <span class="text-secondary">Productividad</span>'
+  title: '<span class="text-accent">CRONOMETRAS</span>: cada <span class="text-secondary">tiempo estándar</span> con su vídeo'
   title_size: "text-4xl md:text-6xl"
-  content: "Realiza un estudio de tiempos completo en planta, desde la toma de datos hasta el tiempo estándar y el informe final. Trabaja con <b>Multi Crono</b>, <b>documentación visual</b> y <b>seguridad MFA</b>.<p>Para responsables de producción, planta y operaciones que necesitan fijar el tiempo estándar de sus procesos sin hojas de cálculo ni trasvase manual de datos: la <b>App de cronometraje industrial</b> con grabación de video, importación Excel y organización en carpetas.</p><p class='mt-4 text-sm opacity-80'>Utilizada por empresas como <b>Stadler Rail</b>, <b>Royo Group</b> y <b>Jaime Mascaró</b> para optimizar sus procesos productivos.</p><p class='mt-2 text-xs opacity-60'>Sin compromiso · Configuración en minutos · Soporte en español</p>"
+  content: "Realiza un estudio de tiempos completo en planta, desde la toma de datos hasta el tiempo estándar y el informe final. Trabaja con <b>Multi Crono</b>, <b>documentación visual</b> y <b>seguridad MFA</b>.<p>Para responsables de producción, planta y operaciones que necesitan fijar el tiempo estándar de sus procesos: la <b>App de cronometraje industrial</b> con grabación de vídeo, importación de cronometrajes en Excel y organización en carpetas, sin trasvase manual de datos.</p><p class='mt-4 text-sm opacity-80'>Utilizada por empresas como <b>Stadler Rail</b>, <b>Royo Group</b> y <b>Jaime Mascaró</b> para medir sus procesos y fijar el estándar de trabajo.</p><p class='mt-2 text-xs opacity-60'>Sin compromiso · Configuración en minutos · Soporte en español</p>"
   image: /images/webp/adaptada-a-moviles-tablets-y-pc.webp
   buttons:
     - label: Solicita una Demo Gratuita
@@ -19,19 +19,19 @@ banner:
       addClasses: "w-full md:w-auto bg-transparent border-2 border-accent text-accent hover:bg-accent hover:text-white transition-colors"
 
 sections:
-  - title: Control Total del Tiempo
-    content: "Olvida el cronómetro,  el papel y el lápiz. **CRONOMETRAS automatiza la medición del tiempo**, desde el cronometraje básico hasta la captura de secuencias complejas de elementos. Nuestra app te guía paso a paso, <b class='text-secondary'>cambiando automáticamente entre elementos</b> para que el analista solo se concentre en lo importante: observar y registrar.***Ahorra tiempo, reduce errores y obtén datos más precisos sin esfuerzo***"
+  - title: Que el analista mire la operación, no la hoja
+    content: "CRONOMETRAS cubre el cronometraje desde el elemento básico hasta secuencias complejas de elementos. La app <b class='text-secondary'>cambia automáticamente entre elementos</b> del ciclo y va calculando mientras registras: el analista se concentra en lo que ninguna herramienta puede hacer por él, observar la operación y decidir.***Los tiempos, las frecuencias y los cálculos quedan resueltos al cerrar la toma***"
     image: /images/webp/cronometro-repetitivos.webp
     imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
 
   - title: Control estadístico de la fiabilidad del estudio.
-    content: "CRONOMETRAS calcula en tiempo real las tomas necesarias en función de la <b class='text-secondary'>variabilidad de los tiempos registrados</b> y del <b class='text-secondary'>criterio estadístico</b> establecido (por ejemplo, una fiabilidad del 95% en el tiempo estándar). La fiabilidad completa del estudio depende también del método, el técnico y las condiciones observadas. Toma decisiones con los datos del propio estudio: dispersión de los tiempos y tomas restantes para alcanzar la fiabilidad objetivo."
+    content: "CRONOMETRAS va recalculando las tomas necesarias según la <b class='text-secondary'>variabilidad de los tiempos registrados</b> y del <b class='text-secondary'>criterio estadístico</b> establecido (por ejemplo, una fiabilidad del 95% en el tiempo estándar). La fiabilidad completa del estudio depende también del método, el técnico y las condiciones observadas. Ves la dispersión de los tiempos y las tomas restantes mientras mides: el estudio te dice cuándo alcanza la fiabilidad objetivo, y cuándo no."
     image: /images/webp/calculo-de-tomas-restantes.webp
     imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
-  - title: Resultados en Tiempo Real
-    content: "Con CRONOMETRAS, la espera es cosa del pasado. El técnico obtiene el <b class='text-secondary'>tiempo estándar</b> de la tarea *al instante*, sin necesidad de análisis posteriores.  Imagina terminar un estudio y, *en ese mismo momento*, tener a tu disposición todos los datos clave, incluyendo entre otros:
+  - title: El tiempo estándar, al terminar la toma
+    content: "En cuanto el técnico cierra la toma de datos tiene el <b class='text-secondary'>tiempo estándar</b> de la tarea, sin análisis posterior. El resultado llega con sus datos:
       <ul class='list-none p-0'>
         <li class='flex items-center mb-2'>
           <svg class='w-6 h-6 mr-2 text-blue-500' fill='none' stroke='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'></path></svg>
@@ -50,27 +50,27 @@ sections:
           <b>Saturación</b>
         </li>
       </ul>
-      Agiliza la toma de decisiones, implementa mejoras al instante y optimiza tus procesos sin demoras."
+      Sin análisis posterior ni trasvase manual: el número y lo que hay detrás salen juntos."
     image: /images/webp/resultados-en-tiempo-real.webp
     imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
 
-  - title: Gestión Integral de Estudios
-    content: "Organiza tus análisis en <b class='text-accent'>estudios completos</b>. Define métodos, elementos y suplementos personalizados para cada proceso. Mantén todo organizado y accesible en un solo lugar."
+  - title: Método, elementos y suplementos en un mismo estudio
+    content: "Cada estudio reúne su <b class='text-accent'>método de trabajo</b>, sus elementos y sus suplementos personalizados. Lo defines una vez y queda guardado, editable y disponible para el equipo."
     image: /images/webp/gestion-integral-de-estudios.webp
     imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
-  - title: Automatización de informes
-    content: "CRONOMETRAS te permite exportar tus datos sin complicaciones.  Exporta estudios en <b class='text-secondary'>Excel y PDF</b> para generar informes detallados y automatizados.  Los datos y resultados se transfieren a una hoja de cálculo, listos para usar en <b class='text-accent'>Excel</b>. <i>Disfruta de un flujo de trabajo optimizado, desde la captura de datos hasta el análisis en Excel, sin pasos manuales.</i>"
+  - title: Del estudio al informe en Excel y PDF
+    content: "Exporta el estudio en <b class='text-secondary'>Excel y PDF</b>. Los datos y los resultados llegan ya volcados en la hoja de cálculo, listos para trabajar con ellos en <b class='text-accent'>Excel</b>. <i>Sin copiar celdas ni recalcular nada a mano: del registro al informe en un solo paso.</i>"
     image: /images/webp/informe-pdf.webp
     imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
 
-  - title: Diseñado para la Productividad
-    content: "Con una interfaz intuitiva y moderna, CRONOMETRAS hace que el análisis de tiempos sea <b class='text-accent'>simple y eficiente</b>. Olvídate de las hojas de cálculo y de la tablilla con  el cronómetro manual y la hoja de papel y el lápiz. Optimiza tu productividad con herramientas profesionales."
+  - title: "Tu trabajo anterior no se tira: se importa"
+    content: "Si ya tienes cronometrajes hechos en Excel, CRONOMETRAS los importa con <b class='text-accent'>conversión de unidades</b> (segundos, minutos, DMH, TMU o minutos centesimales) y plantillas de mapeo que guardas para la próxima vez. <i>Excel deja de ser donde vive el estudio para poder ser también su origen.</i>"
 
   - title: Estudio de Saturación de Operario y Máquina
-    content: "Mide en tiempo real el <b class='text-accent'>% de saturación de operario y máquina</b> con dos cronómetros independientes y registro de segmentos marcha/parada. Detecta paradas técnicas, esperas y cuellos de botella que el <a href='/es/blog/calculo-de-saturacion-en-un-estudio-de-tiempos' class='text-accent hover:underline'>cálculo teórico de saturación</a> no muestra. <i>Analiza la capacidad de asignación hombre-máquina con datos de % de saturación medidos, no estimados.</i>"
+    content: "Obtén el <b class='text-accent'>% de saturación de operario y máquina</b> con dos cronómetros marcha/parada independientes y registro de segmentos con sus notas. Detecta paradas técnicas y esperas que el <a href='/es/blog/calculo-de-saturacion-en-un-estudio-de-tiempos' class='text-accent hover:underline'>cálculo teórico de saturación</a> no muestra. <i>Estudia la asignación hombre-máquina con un % de saturación medido, no estimado.</i>"
     image: /images/webp/saturation-study.webp
     imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
@@ -83,12 +83,12 @@ colaboramos:
 
     colaboradores:
       - title: "Stadler Rail"
-        description: "Fabricante suizo líder mundial en material rodante ferroviario"
+        description: "Fabricante suizo de material rodante ferroviario"
         image: /images/webp/stadler-logo.svg.webp
         imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
       - title: "Royo Group"
-        description: "Empresa española líder en fabricación de muebles de baño"
+        description: "Empresa española de fabricación de muebles de baño"
         image: /images/webp/royo-group-logo.webp
         imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
@@ -98,7 +98,7 @@ colaboramos:
         imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
       - title: "Jaime Mascaró"
-        description: "Empresa líder en calzado de lujo desde 1918"
+        description: "Calzado de lujo desde 1918"
         image: /images/webp/mascaro.webp
         imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
@@ -108,7 +108,7 @@ colaboramos:
         imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
       - title: "CCOO"
-        description: "Sindicato de Trabajadores más representativo de España"
+        description: "Sindicato de trabajadores de España"
         image: /images/webp/ccoo-industria.webp
         imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
@@ -124,7 +124,7 @@ colaboramos:
 
 how_it_works:
   title: "Como funciona nuestra App de cronometraje industrial"
-  description: "Desplázate cómodamente entre las diferentes pantallas de nuestra aplicación de métodos y tiempos y accede a las funcionalidades que te ofrecemos. Cálculos automatizados, tomas restantes, suplementos ágiles y mucho más."
+  description: "Del alta del estudio al informe exportable: las siete pantallas por las que pasa un estudio de tiempos, con las tomas restantes y los suplementos a la vista."
   image: /images/webp/cronometras-app.webp
   image_alt: "Estudio de tiempos"
   steps:
@@ -146,11 +146,11 @@ how_it_works:
 
     - number: 4
       title: "Aplica los suplementos"
-      description: "Establece los suplementos para cada elemento del ciclo con las tablas de la OIT v4 de modo ágil y sencillo, copia los suplementos entre distintos elementos de trabajo que sean equiparables"
+      description: "Establece los suplementos para cada elemento del ciclo con las tablas de la OIT v4, y copia los suplementos entre distintos elementos de trabajo que sean equiparables"
       image: /images/webp/aplicacion-de-suplementos-de-fatiga-oit.webp
 
     - number: 5
-      title: "Obtén el informe automatizado"
+      title: "Obtén el informe al terminar la toma"
       description: "En el mismo momento en que finalice la toma de datos, tendrás disponible el resultado del estudio, sin necesidad del posterior trasvase de datos, cálculos y análisis de los mismos."
       image: /images/webp/informe-automatizado.webp
     - number: 6
@@ -164,47 +164,47 @@ how_it_works:
       image: /images/webp/saturation-study.webp
       imageClasses: "w-64 h-auto object-contain mx-auto section-image-hover"
 
-  footer_description: "Establezca el estándar de producción y genere mejora de procesos en menor tiempo gracias a los estudios de tiempos. Potencie la gestión de la producción mediante la optimización del tiempo y las diferentes técnicas de productividad, que aplicará y medirá, comparando el registro de movimientos de diferentes normas de trabajo al usar nuestra app para desarrollar la ingeniería de métodos."
+  footer_description: "Un estudio de tiempos sirve para fijar el estándar de un proceso y para discutir el método con datos: cuánto tarda cada elemento, qué parte es máquina y qué parte es operario, y qué cambia si cambias el método."
 
 
 ##key features
 features:
   title: ¿Por qué elegir <span class="text-accent">CRONOMETRAS</span>?
-  description: Porque la optimización de procesos requiere herramientas precisas y profesionales. **CRONOMETRAS te ofrece todo lo que necesitas** para mejorar la eficiencia de tu organización.
+  description: "Cada función resuelve una parte concreta del estudio de tiempos: medir, valorar, aplicar suplementos, documentar y exportar."
   feature_list:
     - icon: "clock"
       title: Cronometraje Preciso
-      content: Múltiples modos de cronometraje para adaptarse a cualquier necesidad. <b class="text-text">Elementos simples, encadenados, frecuenciales y de Máquina</b>.
+      content: 'Múltiples modos de cronometraje: <b class="text-text">elementos simples, encadenados, frecuenciales y de Máquina</b>.'
     - icon: "folder"
       title: Gestión de Estudios
       content: Organización y gestión de estudios completos con <b class="text-text">métodos de trabajo, tiempos y suplementos</b>.
     - icon: "clock"
       title: Análisis Avanzado
-      content: Genera informes detallados de tus estudios de manera <b class="text-text">automática</b> para tomar decisiones informadas rápidamente.
+      content: Genera informes detallados de tus estudios de manera <b class="text-text">automática</b>, sin recopilar datos a mano.
     - icon: "cloud"
       title: Almacenamiento Seguro
-      content: Tus datos siempre seguros y accesibles en la nube, con <b class="text-text">sincronización automática</b>.
+      content: Tus datos siempre seguros y accesibles desde cualquier dispositivo, con <b class="text-text">sincronización automática</b>.
     - icon: "users"
       title: "Colaboración en Equipo"
-      content: Trabaja con tu equipo en tiempo real, compartiendo estudios y análisis de forma segura.
+      content: Comparte estudios y carpetas con tu equipo; cada estudio sigue teniendo su propietario.
     - icon: "smartphone"
       title: Multiplataforma
       content: Accede a CRONOMETRAS desde cualquier dispositivo, <b class="text-text">siempre sincronizado</b>.
     - icon: "zap"
-      title: Rápido y Eficiente
-      content: Interfaz optimizada para un ***rendimiento máximo*** sin sacrificar funcionalidad.
+      title: Registro, cálculo e informe juntos
+      content: Del cronometraje al informe sin salir de la aplicación.
     - icon: "shield"
       title: Seguridad y control de acceso
       content: Tus datos protegidos con <b class="text-text">MFA, dispositivos de confianza y control de sesiones</b>.
     - icon: "book"
       title: Biblioteca de Elementos
-      content: tus elementos accesibles desde la ***biblioteca de elementos*** desde donde podrás "montar" tus procesos para obtener tiempos estándar sin cronometrar.
+      content: 'Reutiliza elementos de estudios anteriores desde la ***biblioteca de elementos***: monta ciclos nuevos y obtén tiempos estándar sin cronometrar de nuevo.'
     - icon: "award"
-      title: Mejora Continua
-      content: Actualizaciones regulares con <b class="text-text">nuevas funcionalidades y mejoras</b>.
+      title: Actualizaciones
+      content: Nuevas funcionalidades y mejoras, publicadas con regularidad.
     - icon: "headphones"
-      title: Soporte Premium
-      content: Asistencia técnica profesional para resolver todas tus <b class="text-text">dudas y necesidades</b>.
+      title: Soporte en español
+      content: Asistencia técnica para resolver dudas de <b class="text-text">uso y de método</b>.
     - icon: "award"
       title: Exportación de datos
       content: Exporta tus estudios en  <b class="text-text">formato excel y pdf</b>. Comparte estudios en formato **json**
@@ -215,8 +215,8 @@ features:
       title: Imágenes Integradas
       content: Documenta visualmente con <b class="text-text">imágenes por elemento y por registro</b>. Captura con cámara y exporta a PDF/Excel.
     - icon: "video"
-      title: Grabación de Video
-      content: Graba <b class="text-text">video de la operación</b> mientras cronometras. Disponible en cronómetro continuo, frecuencial y máquina.
+      title: Grabación de Vídeo
+      content: Graba <b class="text-text">vídeo de la operación</b> mientras cronometras. Disponible en cronómetro continuo, frecuencial y máquina.
     - icon: "layers"
       title: Multi Crono
       content: Hasta <b class="text-text">6 cronómetros simultáneos</b> con identificación por color. Perfecto para estudios de línea de producción.
@@ -267,8 +267,8 @@ testimonial:
 
 ## Call to Action
 call_to_action:
-  title: "Optimiza tu productividad con <span class='text-accent text-shadow-[0px_5px_15px]'>CRONOMETRAS</span>"
-  description: "Únete a las empresas que ya han transformado su eficiencia operativa. **Descubre el poder de la optimización basada en datos.**<br><small>Sin compromiso · Solicita una demo gratuita</small>"
+  title: "Fija tu próximo tiempo estándar con <span class='text-accent text-shadow-[0px_5px_15px]'>CRONOMETRAS</span>"
+  description: "La demo sirve para resolver dudas. Si un estudio de tiempos no es lo que tu caso necesita, te lo diremos.<br><small>Sin compromiso · Solicita una demo gratuita</small>"
   buttons:
     - label: "Comenzar Ahora"
       href: "#"
