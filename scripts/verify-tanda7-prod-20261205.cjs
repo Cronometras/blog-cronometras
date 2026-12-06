@@ -102,7 +102,8 @@ function fragCandidates(finding, want) {
       const markerOK = p.marker ? html.includes(p.marker) : false;
       const oldGone = p.oldFrag ? !html.includes(p.oldFrag) : true;
       // imagenes
-      const imgs = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m => m[1]);
+      const imgs = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m => m[1])
+        .filter(s => (s.startsWith('/') || s.startsWith('http')) && !s.includes('${') && !s.includes('`'));
       let imgBad = [];
       for (const src of [...new Set(imgs)].slice(0, 8)) {
         const abs = src.startsWith('http') ? src : 'https://cronometras.com' + src;
