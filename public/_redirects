@@ -1,3 +1,9 @@
+# BEGIN CONSOLIDACION BALANCEO 2026-12-06 (retirados → supervivientes; * final cubre con/sin barra)
+/es/blog/tecnicas-de-balanceo-de-linea-de-ensamblaje-del-cronometraje-estatico-al-oee-mayor-85-con-mtm*  /es/blog/balanceo-de-lineas-de-produccion/  301
+/es/blog/tecnicas-de-balanceo-de-linea-para-ensamblaje*  /es/blog/balanceo-de-lineas-de-produccion/  301
+/en/blog/line-balancing-techniques-for-assembly*  /en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/  301
+/en/blog/assembly-line-balancing-techniques-from-static-timing-to-85-percent-oee-efficiency-with-mtm*  /en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/  301
+# END CONSOLIDACION BALANCEO
 # BEGIN ARTICLE LANGUAGE ALIASES
 /en/blog/5-metodos-de-medicion-del-trabajo /en/blog/5-work-measurement-methods/ 301
 /en/blog/5-metodos-de-medicion-del-trabajo/ /en/blog/5-work-measurement-methods/ 301
@@ -812,14 +818,4 @@
 
 
 
-# BEGIN CONSOLIDACION BALANCEO 2026-12-06 (4 artículos retirados → supervivientes)
-/es/blog/tecnicas-de-balanceo-de-linea-de-ensamblaje-del-cronometraje-estatico-al-oee-mayor-85-con-mtm /es/blog/balanceo-de-lineas-de-produccion/ 301
-/es/blog/tecnicas-de-balanceo-de-linea-de-ensamblaje-del-cronometraje-estatico-al-oee-mayor-85-con-mtm/ /es/blog/balanceo-de-lineas-de-produccion/ 301
-/es/blog/tecnicas-de-balanceo-de-linea-para-ensamblaje /es/blog/balanceo-de-lineas-de-produccion/ 301
-/es/blog/tecnicas-de-balanceo-de-linea-para-ensamblaje/ /es/blog/balanceo-de-lineas-de-produccion/ 301
-/en/blog/line-balancing-techniques-for-assembly /en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/ 301
-/en/blog/line-balancing-techniques-for-assembly/ /en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/ 301
-/en/blog/assembly-line-balancing-techniques-from-static-timing-to-85-percent-oee-efficiency-with-mtm /en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/ 301
-/en/blog/assembly-line-balancing-techniques-from-static-timing-to-85-percent-oee-efficiency-with-mtm/ /en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/ 301
-# END CONSOLIDACION BALANCEO
 /*  /es/404/  404
