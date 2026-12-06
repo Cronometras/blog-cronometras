@@ -52,7 +52,7 @@
 - [Coste estándar por producto](https://cronometras.com/es/blog/coste-estandar-por-producto-como-calcular-el-coste-unitario-a-partir-del-tiempo-estandar/): cálculo del coste unitario.
 - [Biblioteca de elementos y estandarización](https://cronometras.com/es/blog/biblioteca-de-elementos-estandarizacion-de-tiempos/): normalización de elementos.
 - [Análisis de variabilidad y SPC en cronometraje](https://cronometras.com/es/blog/analisis-de-la-variabilidad-en-los-tiempos-de-ciclo-control-estadistico-de-procesos-spc-aplicado-al-cronometraje-industrial/): control estadístico.
-- [Balanceo de líneas y MTM: de timing estático a 85% OEE](https://cronometras.com/en/blog/assembly-line-balancing-techniques-from-static-timing-to-85-percent-oee-efficiency-with-mtm/): MTM y OEE.
+- [Line Balancing: Optimizing Efficiency in Manufacturing Processes](https://cronometras.com/en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/): métodos de balanceo de líneas (EN).
 - [Sistema Westinghouse de valoración del ritmo](https://cronometras.com/es/blog/el-sistema-westinghouse-de-valoracion-del-ritmo-la-tecnica-que-invento-la-valoracion-del-trabajo/): guía completa del sistema Westinghouse.
 - [Suplementos OIT y fatiga](https://cronometras.com/en/blog/ilo-fatigue-allowances-guide/): guía de suplementos por fatiga.
 - [Aplicación de suplementos ILO](https://cronometras.com/en/blog/application-of-ilo-allowances/): cómo aplicarlos.

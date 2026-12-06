@@ -61,7 +61,7 @@
 - [Cálculo del número óptimo de máquinas por operario](https://cronometras.com/en/blog/calculating-the-optimal-number-of-machines-for-an-operator/): balanceo hombre-máquina.
 - [Asignación óptima de máquinas MMS (Ashcroft)](https://cronometras.com/en/blog/ashcroft-tables-the-exact-mathematics-to-maximize-machine-assignment-mms-and-justify-workload/): tablas Ashcroft.
 - [Cómo aplicar la fórmula de Wright para interferencias de máquinas](https://cronometras.com/es/blog/como-aplicar-la-formula-de-wright-para-interferencias-de-maquinas/): fórmula de Wright.
-- [Balanceo de líneas y MTM: de timing estático a 85% OEE](https://cronometras.com/en/blog/assembly-line-balancing-techniques-from-static-timing-to-85-percent-oee-efficiency-with-mtm/): MTM y OEE.
+- [Line Balancing: Optimizing Efficiency in Manufacturing Processes](https://cronometras.com/en/blog/line-balancing-optimizing-efficiency-in-manufacturing-processes/): métodos de balanceo de líneas (EN).
 
 ### Mejora continua y Lean
 - [Beneficios y retos de implementar Lean Manufacturing](https://cronometras.com/en/blog/benefits-and-challenges-of-implementing-lean-manufacturing-in-your-company/): Lean en industria.
