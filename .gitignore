@@ -40,3 +40,4 @@ sa.json
 
 # ts build artifact
 tsconfig.tsbuildinfo
+graphify-out/
