@@ -100,18 +100,9 @@ Donde:
 
 La relación X debe ser mayor que N − 1 para que la carga de atención sea viable; si es menor, el operario no llega a atender todas las máquinas y el problema es de capacidad, no de interferencia.
 
-#### Ejemplo de cálculo de interferencia hombre-máquina
+#### Ejemplo de tres máquinas: no aplicar la ecuación de grupos grandes
 
-En una fábrica de mecanizado se quiere ocupar a un trabajador con tres fresadoras idénticas. Cada máquina tarda 30 minutos en realizar la pieza de forma automática y el operario interviene 1,5 minutos por pieza para cargarla y descargarla. El desbarbado de la pieza (1,5 minutos) se realiza mientras la máquina trabaja, por lo que no detiene el ciclo. La interferencia máxima admitida por el método es del 10 % del tiempo de atención.
-
-Los datos para la fórmula son:
-
-- X = relación entre el tiempo de funcionamiento de la máquina y el tiempo de atención: 30 / 1,5 = 20.
-- N = 3 máquinas.
-
-Sustituyendo: I = 50 × [ √( (1 + 20 − 3)² + 2·3 ) − (1 + 20 − 3) ] = 50 × [ √330 − 18 ] ≈ **8,3 %** del tiempo medio de atención.
-
-Aunque lo habitual es emplear el gráfico empírico cuando hay menos de siete máquinas, la fórmula da una aproximación válida para este caso. Con un 8,3 %, por debajo del 10 % admitido, el operario puede ocuparse de las tres fresadoras: el solape entre atenciones existe, pero es asumible. Si la relación X bajara —por ejemplo, porque las piezas exigen más intervención— la interferencia crecería con rapidez y habría que reducir el número de máquinas por operario o acortar el tiempo de atención.
+Una máquina tarda 30 min en marcha autónoma y requiere 1,5 min de carga/descarga. X = 30/1,5 = 20 sólo si ese servicio recoge toda la atención que detiene la máquina. El desbarbado simultáneo de 1,5 min también ocupa al operario y debe contarse en el horizonte de carga. Para tres máquinas se usa el gráfico empírico o una simulación con los tiempos reales. No podemos afirmar una interferencia del 8,3 % ni validar una asignación sin contrastar la curva, las colas, los desplazamientos y la recuperación.
 
 ## Cómo minimizar las interferencias en el trabajo con máquinas
 
@@ -133,3 +124,6 @@ Si prefieres externalizarlo, en Cronometras entregamos un estudio de métodos y 
 
 [👉 Solicita el estudio desde 800 €](/es/estudio-metodos-tiempos) · [Más información sobre Cronometras](https://cronometras.com/es)
 
+## Lecturas relacionadas
+
+- [Cómo aplicar la fórmula de Wright para Interferencias de Máquinas](https://cronometras.com/es/blog/como-aplicar-la-formula-de-wright-para-interferencias-de-maquinas/)

@@ -42,7 +42,7 @@ In **MTM (Methods-Time Measurement)** systems, specifically in MTM-2 and UAS, th
 
 ### Correlation between route optimization and OEE Performance
 **OEE (Overall Equipment Effectiveness)** is directly affected by movement inefficiency through the **Performance** factor. An operator who spends part of the cycle walking (illustrative example: 15%) reduces the theoretical production speed.
-To monitor how these physical changes impact availability and global efficiency in real-time, integrating production control platforms like [Induly](https://induly.com/) is recommended, allowing correlation of physical distance reduction with the immediate increase of the performance KPI on the plant floor.
+To monitor how these physical changes impact availability and global efficiency in real-time, integrating time and attendance platforms like [Induly](https://induly.com/) is recommended, allowing correlation of physical distance reduction with the immediate increase of the performance KPI on the plant floor.
 
 ## Rigorous Execution Methodology in Plant
 
@@ -56,7 +56,7 @@ It must include not only machinery but columns, extinguishers, temporary *racks*
 
 ### Weighting by frequency and Origin-Destination Matrix calculation
 The visual trace is qualitative; engineering requires quantitative data. An **Origin-Destination Matrix** must be built where:
-$$ D_{total} = \sum_{i=1}^{n} (d_i \times f_i) $$
+**Total distance = sum of (distance of route i × frequency of route i), for all routes.**
 Where $d_i$ is the distance of the section and $f_i$ is the frequency per shift. A short trip made 1000 times is more critical than a long trip made once. To obtain these frequencies scientifically without being on the floor all day, using **Work Sampling** tools like [WorkSamp](https://worksamp.com/) allows collecting statistically significant data on displacement frequency.
 
 ### Identification of spatial bottlenecks and crossing points
@@ -74,7 +74,7 @@ Using CAD software allows generating the diagram ("Spaghetti Diagram") over the 
 
 ### Use of RTLS and UWB systems for Real-Time Heatmaps generation
 **UWB (Ultra Wide Band)** technology and **RTLS (Real-Time Location Systems)** allow placing *tags* on operators or forklifts. The system traces the string diagram in real-time, generating historical *Heatmaps*.
-This eliminates observer bias ("Hawthorne Effect") and provides massive data for process variability analysis.
+Video or tracking can reduce some observer interference but cannot eliminate the Hawthorne effect; check observer bias and protect privacy.
 
 ### Motion Capture (MoCap) and AI to distinguish value added vs. displacement
 Advanced computer vision systems can today automatically distinguish between an operator "assembling" and one "walking". This automatic segmentation directly feeds method study, reducing the engineer's analysis time.
@@ -108,3 +108,7 @@ If you prefer to outsource it, Cronometras delivers a complete time and motion s
 
 [👉 Request the study from €800](/es/estudio-metodos-tiempos) · [More about Cronometras](https://cronometras.com/en)
 
+
+## Related reading
+
+- [Flow Analysis Using a String Diagram](https://cronometras.com/en/blog/flow-analysis-using-a-string-diagram/)

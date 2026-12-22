@@ -18,7 +18,7 @@ For the 2025 industrial horizon, the transition from paper timing to digitalizat
 
 The time analyst has evolved from being a "time taker" to a **plant data engineer**. The fundamental difference between an administrative record and a technical data architecture lies in traceability. While an administrative record only seeks the final result (Pieces/Hour), data architecture seeks to identify losses in cycle micro-management.
 
-To correctly feed production control platforms like [Induly](https://induly.com/), which calculate profitability in real-time, the initial capture must be cleaned of "noise". An incorrect template design that does not segregate value-added times from non-value-added times will inevitably contaminate OEE availability and performance indicators.
+To correctly feed time and attendance platforms like [Induly](https://induly.com/), which calculate profitability in real-time, the initial capture must be cleaned of "noise". An incorrect template design that does not segregate value-added times from non-value-added times will inevitably contaminate OEE availability and performance indicators.
 
 ## Anatomy of an Industrial Time Study Sheet (ILO Reference)
 
@@ -37,7 +37,7 @@ The most common error in SMEs is capturing "cycle time" as a monolithic block. M
 Following ILO practice (the *Introduction to Work Study* describes the usual information an observation sheet collects: job and operator identification, working conditions, elements and observed times), a professional template should include the following columns to ensure arithmetic integrity. These are good measurement practices, not a binding legal rule; even so, a well-documented and traceable standard time is far more defensible in an audit than one based on improvised sheets:
 
 *   **Observed Time (OT):** It must be clearly defined whether operating with cumulative reading or snapback ($L_n - L_{n-1}$).
-*   **Pacing Factor (Activity):** It is imperative to include boxes for the scale used (Bedaux 60/80, Centesimal 100/133, or BSI 0-100). The design should force the analyst to assess the pace *before* reading the stopwatch to avoid cognitive bias.
+*   **Pacing Factor (Activity):** It is imperative to include boxes for the scale used (Bedaux 60/80, Centesimal 100/133, or BSI 75/100 (British Standards Institution)). The design should force the analyst to assess the pace *before* reading the stopwatch to avoid cognitive bias.
 *   **Normal Time and Allowances (K):** Integrating fatigue tables into the data flow is vital. Generic allowances ("10% for everyone") cannot be applied; a breakdown by environmental conditions and physical effort is required.
 
 ## Statistical Validation: The "n" Problem
@@ -83,7 +83,7 @@ Using industrial tablets allows calculating **standard deviation and coefficient
 *   **Advantage:** If operator variability exceeds 5-10%, the system generates an automatic alert. This indicates that the method is not standardized and continuing to measure is a waste of time.
 
 ### Level 3: Video-Chronometry and Artificial Intelligence
-Continuous recording of the station and post-processing via software allow a **forensic audit of the method**. In case of a union claim regarding a standard time, the video can be reviewed cycle by cycle, eliminating subjectivity in pace assessment. Whatever tool is used for this post-processing, the original recordings must be preserved so the evidence keeps its integrity.
+Continuous recording of the station and post-processing via software allow a **forensic audit of the method**. In case of a union claim regarding a standard time, the video can be reviewed cycle by cycle, supporting the review of the pace assessment. Whatever tool is used for this post-processing, the original recordings must be preserved so the evidence keeps its integrity.
 
 ## Conclusion: Standardization as the Basis of Technical Productivity
 
@@ -99,3 +99,6 @@ If you prefer to outsource it, Cronometras delivers a complete time and motion s
 
 [👉 Request the study from €800](/es/estudio-metodos-tiempos) · [More about Cronometras](https://cronometras.com/en)
 
+## Related reading
+
+- [Design of Data Collection Templates for the Plant Floor](https://cronometras.com/en/blog/design-of-data-collection-templates-for-the-plant-floor/)

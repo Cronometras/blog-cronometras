@@ -8,8 +8,6 @@ author: "CRONOMETRAS Team"
 heroImage: "/images/webp/hombre-trabajando-en-2-maquinas.webp"
 ---
 
-
-
 Modern industry is characterized by the use of machines in production processes. These machines, increasingly sophisticated and precise, allow increasing productivity and reducing production times. However, the interaction between the operator and the machine can generate interferences that negatively affect the efficiency of the process.
 
 In the business world, it is common to think that productivity increases if the same operator is in charge of several machines. However, as I mentioned, this can generate interferences that negatively affect production. Therefore, it is important to conduct a study of man-machine interference to determine the number of machines that a worker can handle without the use of one interfering with the production of others.
@@ -104,18 +102,9 @@ Where:
 
 X must be greater than N − 1 for the attention load to be viable; if it is lower, the operator cannot attend to all the machines and the problem is one of capacity, not interference.
 
-#### Example of Man-Machine Interference Calculation
+#### Three-machine example: do not use the large-group equation
 
-In a machining factory, one worker is to be assigned three identical milling machines. Each machine takes 30 minutes to make the part automatically, and the operator intervenes for 1.5 minutes per part to load and unload it. Deburring the part (1.5 minutes) is done while the machine is running, so it does not stop the cycle. The maximum interference allowed by the method is 10% of the attention time.
-
-The data for the formula are:
-
-- X = ratio between the machine running time and the attention time: 30 / 1.5 = 20.
-- N = 3 machines.
-
-Substituting: I = 50 × [ √( (1 + 20 − 3)² + 2·3 ) − (1 + 20 − 3) ] = 50 × [ √330 − 18 ] ≈ **8.3%** of the average attention time.
-
-Although the empirical graph is normally used when there are fewer than seven machines, the formula gives a valid approximation in this case. At 8.3%, below the allowed 10%, the operator can take care of the three milling machines: the overlap between attentions exists, but it is acceptable. If the X ratio fell —for example, because the parts require more intervention— interference would grow quickly and the number of machines per operator would have to be reduced or the attention time shortened.
+Each machine runs autonomously for 30 min and requires 1.5 min loading/unloading. X = 30/1.5 = 20 only if this service captures all stopped machine attention. Concurrent 1.5 min deburring also occupies the worker and belongs in the shared workload calculation. For three machines, use the empirical graph or a simulation with actual timings. Do not claim 8.3% interference or validate the assignment without checking the applicable curve, queues, travel and recovery.
 
 ## How to Minimize Interferences in Work with Machines
 
@@ -128,12 +117,3 @@ Another way to minimize interferences is through the automation of some tasks, w
 As we have seen, interferences are an important factor to consider in work with machines. The three calculation methods we have presented allow quantifying the impact of interferences on productivity and help design more efficient production processes. However, it is important to remember that productivity is not everything and that working conditions and the well-being of the operator are fundamental aspects to consider in any production process.
 
 Working with machines is a complex art that requires careful planning and a balance between productivity and working conditions. Interferences are a constant challenge in this art, but also an opportunity to improve the efficiency and quality of work.
-
----
-
-## Don't want to do it yourself? We do it for you from €800
-
-If you prefer to outsource it, Cronometras delivers a complete time and motion study from a single video: elemental breakdown, OIT/TAL fatigue allowances, standard time with tolerances, and a report in PDF + Excel + JSON ready to present to management.
-
-[👉 Request the study from €800](/es/estudio-metodos-tiempos) · [More about Cronometras](https://cronometras.com/en)
-
