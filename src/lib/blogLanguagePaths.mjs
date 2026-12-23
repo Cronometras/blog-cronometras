@@ -2,6 +2,9 @@
 // merely by replacing /es/ with /en/ on an article route.
 export function getLanguagePaths(pathname, articlePairs) {
   const path = pathname.replace(/\/+$/, '') + '/';
+  if (path === '/es/estudio-metodos-tiempos/' || path === '/en/estudio-metodos-tiempos/') {
+    return { es: '/es/estudio-metodos-tiempos/' };
+  }
   const pair = articlePairs.find(pair => pair.es === path || pair.en === path);
   if (pair) return { es: pair.es, en: pair.en };
   const article = path.match(/^\/(es|en)\/blog\/(.+)\/$/);

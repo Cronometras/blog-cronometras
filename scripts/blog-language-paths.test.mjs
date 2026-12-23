@@ -14,3 +14,7 @@ test('standard pages and the blog index keep language navigation', () => {
   assert.deepEqual(getLanguagePaths('/en/blog/', pairs), { es: '/es/blog/', en: '/en/blog/' });
   assert.deepEqual(getLanguagePaths('/es/features/', pairs), { es: '/es/features/', en: '/en/features/' });
 });
+
+test('Spanish-only service does not advertise an English URL', () => {
+  assert.deepEqual(getLanguagePaths('/es/estudio-metodos-tiempos/', pairs), { es: '/es/estudio-metodos-tiempos/' });
+});

@@ -101,7 +101,7 @@ const translatePath = useTranslatedPath(lang);
                   <li class={footer.length - 1 === i ? "mb-0" : "mb-4"}>
                     <a
                       class="hover:text-primary hover:underline "
-                      href={translatePath(item.url)}
+                      href={item.url === "/estudio-metodos-tiempos" ? "/es/estudio-metodos-tiempos/" : translatePath(item.url)}
                     >
                       {t(item.name)}
                     </a>

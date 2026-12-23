@@ -96,6 +96,7 @@ export const ui = {
     'nav.pricing': 'Pricing',
     'nav.contact': 'Contact',
     'footer.other_apps': 'Other Apps',
+    'footer.service': 'Methods and Time Study Services (Spanish)',
     'footer.induly_desc': 'Industrial Production Control',
     'footer.worksamp_desc': 'Work Sampling',
     'footer.rss_feeds': 'RSS Feeds',
