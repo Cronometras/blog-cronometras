@@ -15,86 +15,71 @@ const GA_ID = import.meta.env.GTAG_ID
   || 'G-7FCEX5D4FF';
 ---
 
-<!-- Google tag (gtag.js) — consent mode v2 + cookieless pings -->
+<!-- GA4: explicit consent, one page view per navigation, including Astro ClientRouter. -->
 <script is:inline define:vars={{ GA_ID }}>
-  window.GTAG_ID = GA_ID;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(){ dataLayer.push(arguments); };
-
-  // Estado por defecto: NO consentir analítica. CookieConsent.astro actualizará
-  // analytics_storage a 'granted' sólo si el usuario acepta.
-  gtag('consent', 'default', {
-    'analytics_storage': 'denied',
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'wait_for_update': 500
-  });
-  gtag('js', new Date());
-  gtag('config', GA_ID, {
-    'send_page_view': true,
-    'transport_type': 'beacon',
-    'anonymize_ip': true
-  });
-
-  // Cargar gtag.js SOLO con consentimiento previo de análisis (consent-choice-v2
-  // o su migración desde cookie-preferences). CookieConsent.astro también llama a
-  // loadGtagScript() al aceptar; este handler cubre la carga en visitas posteriores.
-  window.addEventListener('load', function() {
-    try {
-      var granted = false;
-      try {
-        var saved = JSON.parse(localStorage.getItem('consent-choice-v2') || 'null');
-        if (saved && typeof saved.analytics === 'boolean' && saved.expires > Date.now()) granted = saved.analytics;
-        else {
-          var old = JSON.parse(localStorage.getItem('cookie-preferences') || 'null');
-          if (old && typeof old.analytics === 'boolean') granted = old.analytics;
-        }
-      } catch (e) { /* Sin permiso almacenado no se carga nada. */ }
-      if (granted) loadGtagScript();
-    } catch (e) { /* si falla, seguimos sin tracking */ }
-  });
-
-  // Expuesto globalmente para que CookieConsent.astro lo llame al aceptar cookies.
-  window.loadGtagScript = function() {
-    if (document.getElementById('gtag-js')) return;
-    var s = document.createElement('script');
-    s.id = 'gtag-js';
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(s);
-
-    setTimeout(function() {
+  if (!window.__cronoAnalyticsInitialized) {
+    window.__cronoAnalyticsInitialized = true;
+    window.GTAG_ID = GA_ID;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag(){ window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    let enabled = false;
+    let lastPage = '';
+    function trackPage() {
+      if (!enabled || window['ga-disable-' + GA_ID]) return;
+      const page = location.origin + location.pathname + location.search;
+      if (page === lastPage) return;
+      lastPage = page;
       window.gtag('event', 'page_view', {
-        page_title: document.title,
-        page_location: window.location.href,
-        page_path: window.location.pathname
+        page_title: document.title, page_location: location.href,
+        page_path: location.pathname
       });
-    }, 100);
-  };
-</script>
-<script is:inline>
-  // Capa de eventos: formularios, CTAs y chat (Micaot 2026-10-08)
-  document.addEventListener('submit', function (e) {
-    try {
-      window.gtag && window.gtag('event', 'form_submit', {
+    }
+    // Called only by the consent component after a valid analytics choice.
+    window.loadGtagScript = function() {
+      enabled = true;
+      window['ga-disable-' + GA_ID] = false;
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      if (!window.__cronoAnalyticsLoaded) {
+        window.__cronoAnalyticsLoaded = true;
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID, { send_page_view: false, transport_type: 'beacon' });
+        const s = document.createElement('script');
+        s.id = 'gtag-js';
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+      }
+      trackPage();
+    };
+    window.addEventListener('analytics-consent-change', function(e) {
+      if (!e.detail.analytics) {
+        enabled = false;
+        lastPage = '';
+        window['ga-disable-' + GA_ID] = true;
+      }
+    });
+    document.addEventListener('submit', function(e) {
+      if (!enabled || window['ga-disable-' + GA_ID]) return;
+      window.gtag('event', 'form_submit', {
         form_id: e.target.id || '(sin-id)',
         form_action: e.target.getAttribute('action') || '(sin-accion)',
         page_path: location.pathname
       });
-    } catch (err) {}
-  }, true);
-  document.addEventListener('click', function (e) {
-    try {
-      var t = e.target.closest && e.target.closest('a,button');
-      if (t) {
-        var txt = (t.innerText || '').trim();
-        if (txt.length < 80 && /demo|prueba|solicitar|presupuesto|contact|quote|asisten/i.test(txt)) {
-          window.gtag && window.gtag('event', 'cta_click', { event_label: txt.slice(0, 60), page_path: location.pathname });
-        }
+    }, true);
+    document.addEventListener('click', function(e) {
+      if (!enabled || window['ga-disable-' + GA_ID]) return;
+      const t = e.target.closest && e.target.closest('a,button');
+      if (!t) return;
+      const txt = (t.innerText || '').trim();
+      if (txt.length < 80 && /demo|prueba|solicitar|presupuesto|contact|quote|asisten/i.test(txt)) {
+        window.gtag('event', 'cta_click', { event_label: txt.slice(0, 60), page_path: location.pathname });
       }
-    } catch (err) {}
-  }, true);
+    }, true);
+  }
 </script>
 
 <!-- Cloudflare Web Analytics (beacon sin cookies) -->

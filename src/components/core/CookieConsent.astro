@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl } from "@/i18n/utils";
+import { BLOG_ADS_ENABLED } from "@/config/seo-policy.mjs";
 
 const lang = getLangFromUrl(Astro.url);
 
@@ -10,7 +11,7 @@ const lang = getLangFromUrl(Astro.url);
 const translations = {
   es: {
     title: "Aviso de Cookies",
-    description: "Solo con tu permiso utilizamos cookies de análisis (Google Analytics) y de publicidad (Google AdSense) para mostrarte anuncios. Puedes rechazarlas y seguir usando la web. Las cookies necesarias permanecen activas.",
+    description: BLOG_ADS_ENABLED ? "Solo con tu permiso utilizamos cookies de análisis (Google Analytics) y de publicidad (Google AdSense) para mostrarte anuncios. Puedes rechazarlas y seguir usando la web. Las cookies necesarias permanecen activas." : "Solo con tu permiso utilizamos cookies de análisis (Google Analytics). Puedes rechazarlas y seguir usando la web. Las cookies necesarias permanecen activas.",
     necessary: "Cookies Necesarias",
     necessaryDescription: "Estas cookies son esenciales para el funcionamiento básico del sitio web y no pueden ser desactivadas.",
     analytics: "Cookies de Análisis (Google Analytics)",
@@ -29,7 +30,7 @@ const translations = {
   },
   en: {
     title: "Cookie Notice",
-    description: "We only use analytics cookies (Google Analytics) and advertising cookies (Google AdSense) to show you ads with your permission. You can reject them and keep using the site. Necessary cookies remain active.",
+    description: BLOG_ADS_ENABLED ? "We only use analytics cookies (Google Analytics) and advertising cookies (Google AdSense) to show you ads with your permission. You can reject them and keep using the site. Necessary cookies remain active." : "We only use analytics cookies (Google Analytics) with your permission. You can reject them and keep using the site. Necessary cookies remain active.",
     necessary: "Necessary Cookies",
     necessaryDescription: "These cookies are essential for the basic functionality of the website and cannot be disabled.",
     analytics: "Analytics Cookies (Google Analytics)",
@@ -62,6 +63,7 @@ const t = translations[lang] || translations.es;
         <button id="cookie-accept-all" class="px-6 py-3 text-base font-semibold bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors shadow-sm">
           {t.acceptAll}
         </button>
+        <button id="cookie-reject-all-banner" class="px-6 py-3 text-base font-semibold border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200">{t.rejectAll}</button>
         <button id="cookie-settings-btn" class="px-4 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-600 dark:text-gray-300">
           {t.settings}
         </button>
@@ -111,26 +113,26 @@ const t = translations[lang] || translations.es;
               <h4 class="font-medium text-gray-900 dark:text-white">{t.analytics}</h4>
               <p class="text-sm text-gray-600 dark:text-gray-400">{t.analyticsDescription}</p>
             </div>
-            <div class="relative">
-              <input type="checkbox" id="analytics-cookies" class="sr-only cookie-checkbox">
+            <label class="relative cursor-pointer">
+              <input type="checkbox" id="analytics-cookies" aria-label={t.analytics} class="sr-only cookie-checkbox">
               <div class="block bg-gray-200 dark:bg-gray-700 w-14 h-8 rounded-full"></div>
               <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
-            </div>
+            </label>
           </div>
         </div>
 
         <!-- Advertising Cookies (Google AdSense) -->
-        <div class="border dark:border-gray-700 rounded-md p-4">
+        <div hidden={!BLOG_ADS_ENABLED} class="border dark:border-gray-700 rounded-md p-4">
           <div class="flex items-center justify-between">
             <div>
               <h4 class="font-medium text-gray-900 dark:text-white">{t.marketing}</h4>
               <p class="text-sm text-gray-600 dark:text-gray-400">{t.marketingDescription}</p>
             </div>
-            <div class="relative">
-              <input type="checkbox" id="ads-cookies" class="sr-only cookie-checkbox">
+            <label class="relative cursor-pointer">
+              <input type="checkbox" id="ads-cookies" aria-label={t.marketing} disabled={!BLOG_ADS_ENABLED} class="sr-only cookie-checkbox">
               <div class="block bg-gray-200 dark:bg-gray-700 w-14 h-8 rounded-full"></div>
               <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
-            </div>
+            </label>
           </div>
         </div>
       </div>
@@ -152,11 +154,14 @@ const t = translations[lang] || translations.es;
 </div>
 
 <script>
+  import { BLOG_ADS_ENABLED } from "@/config/seo-policy.mjs";
   // Cookie consent — categorías: análisis (GA4) + publicidad (Google AdSense).
   // gtag.js y adsbygoogle.js SOLO se cargan si el usuario acepta la categoría
   // correspondiente (consentimiento previo, AEPD). Patrón prodcont 2026-10-27.
-  document.addEventListener('DOMContentLoaded', () => {
+  function initializeConsent() {
     const cookieConsent = document.getElementById('cookie-consent');
+    if (!cookieConsent || cookieConsent.dataset.initialized) return;
+    cookieConsent.dataset.initialized = 'true';
     const cookieSettingsBtn = document.getElementById('cookie-settings-btn');
     const cookieSettingsFloating = document.getElementById('cookie-settings-floating');
     const cookieSettingsModal = document.getElementById('cookie-settings-modal');
@@ -175,9 +180,10 @@ const t = translations[lang] || translations.es;
     const LEGACY_ANALYTICS = 'analytics-choice-v1';
     const LIFETIME = 180 * 24 * 60 * 60 * 1000;
 
-    let analyticsLoaded = false;
-    let adsLoaded = false;
+    let analyticsLoaded = !!window.__cronoAnalyticsLoaded;
+    let adsLoaded = !!document.querySelector('script[data-consent-ads]');
     let choice = readChoice();
+    if (choice && !BLOG_ADS_ENABLED) choice.ads = false;
 
     function readChoice() {
       try {
@@ -185,6 +191,7 @@ const t = translations[lang] || translations.es;
         if (saved && typeof saved.analytics === 'boolean' && typeof saved.ads === 'boolean' && saved.expires > Date.now()) {
           return { analytics: saved.analytics, ads: saved.ads };
         }
+        if (saved) return null;
       } catch { /* Sin permiso almacenado no hay analítica ni publicidad. */ }
       // Migración: claves antiguas de este blog ({analytics, marketing}) y de prodcont.
       try {
@@ -219,17 +226,13 @@ const t = translations[lang] || translations.es;
     function clearAdCookies() { clearCookies(/^__gads$|^__gpi$|^_gac_|^IDE$|^DSID$|^test_cookie$/); }
 
     function startAnalytics() {
-      if (analyticsLoaded) return;
       analyticsLoaded = true;
       if (window.GTAG_ID) window['ga-disable-' + window.GTAG_ID] = false;
       if (typeof window.loadGtagScript === 'function') window.loadGtagScript();
-      if (typeof window.gtag === 'function') {
-        window.gtag('consent', 'update', { analytics_storage: 'granted' });
-      }
     }
 
     function startAds() {
-      if (adsLoaded) return;
+      if (!BLOG_ADS_ENABLED || adsLoaded || !document.querySelector('ins.adsbygoogle')) return;
       adsLoaded = true;
       const adsId = 'ca-pub-4945197366693593';
       if (typeof window.gtag === 'function') {
@@ -277,6 +280,7 @@ const t = translations[lang] || translations.es;
 
     function save(next) {
       const wasActive = choice !== null;
+      next.ads = BLOG_ADS_ENABLED && next.ads;
       choice = next;
       try {
         localStorage.setItem(KEY, JSON.stringify({ analytics: next.analytics, ads: next.ads, expires: Date.now() + LIFETIME }));
@@ -310,12 +314,7 @@ const t = translations[lang] || translations.es;
     // Open settings modal (botón del banner, botón flotante y enlaces [data-cookie-settings])
     cookieSettingsBtn.addEventListener('click', openSettings);
     cookieSettingsFloating.addEventListener('click', openSettings);
-    document.addEventListener('click', event => {
-      if (event.target instanceof Element && event.target.closest('[data-cookie-settings]')) {
-        event.preventDefault();
-        openSettings();
-      }
-    });
+
 
     // Close settings modal
     closeSettings.addEventListener('click', () => {
@@ -331,10 +330,11 @@ const t = translations[lang] || translations.es;
 
     // Accept all cookies
     cookieAcceptAll.addEventListener('click', () => {
-      save({ analytics: true, ads: true });
+      save({ analytics: true, ads: BLOG_ADS_ENABLED });
     });
 
     // Reject all cookies
+    document.getElementById('cookie-reject-all-banner')?.addEventListener('click', () => save({ analytics: false, ads: false }));
     cookieRejectAll.addEventListener('click', () => {
       save({ analytics: false, ads: false });
     });
@@ -361,11 +361,22 @@ const t = translations[lang] || translations.es;
       if (choice.ads) startAds();
       else clearAdCookies();
     } else {
+      if (window.GTAG_ID) window['ga-disable-' + window.GTAG_ID] = true;
+      window.dispatchEvent(new CustomEvent('analytics-consent-change', { detail: { analytics: false } }));
       clearAnalyticsCookies();
       clearAdCookies();
       setTimeout(() => {
         cookieConsent.classList.remove('translate-y-full');
       }, 1000);
+    }
+  }
+  document.addEventListener('astro:page-load', initializeConsent);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeConsent, { once: true });
+  else initializeConsent();
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('[data-cookie-settings]')) {
+      event.preventDefault();
+      document.getElementById('cookie-settings-btn')?.click();
     }
   });
 </script>
