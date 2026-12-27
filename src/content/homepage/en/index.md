@@ -175,7 +175,7 @@ features:
       content: Record <b class="text-text">operation video</b> while timing. Available in continuous, frequency and machine stopwatch.
     - icon: "layers"
       title: Multi Crono
-      content: Up to <b class="text-text">6 simultaneous stopwatches</b> with color identification. Perfect for production line studies.
+      content: <b class="text-text">Simultaneous stopwatches with no fixed station limit</b> with color identification. Perfect for production line studies.
     - icon: "folder"
       title: Folder Organization
       content: Organize studies in <b class="text-text">hierarchical folders</b>. Drag and drop, share folders with your team.

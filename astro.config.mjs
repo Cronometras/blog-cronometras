@@ -1,6 +1,7 @@
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import { isSitemapUrl } from "./src/config/seo-policy.mjs";
 import { defineConfig, sharpImageService } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import config from "./src/config/config.json";
@@ -36,7 +37,7 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap(),
+    sitemap({ filter: isSitemapUrl }),
     // AutoImport removed - using explicit imports in MDX files
     mdx({
       remarkPlugins: [remarkMath],
