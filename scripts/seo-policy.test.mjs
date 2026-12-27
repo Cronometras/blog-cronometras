@@ -25,3 +25,24 @@ test('GA4 configuration disables automatic pageview and registrar is idempotent'
   assert.match(script, /if \(!window\.__cronoAnalyticsInitialized\)/);
   assert.match(script, /if \(page === lastPage\) return/);
 });
+
+test('production guard refuses incomplete published article builds without changing live routes', async () => {
+  const { missingPublishedArticles, verifyPublishedArticles } = await import('../src/config/blog-release-guard.mjs');
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const routes = JSON.parse(readFileSync('src/config/required-blog-routes.json', 'utf8'));
+  assert.equal(routes.length, 311);
+  const dir = mkdtempSync(join(tmpdir(), 'crono-seo-guard-'));
+  try {
+    assert.equal(missingPublishedArticles(dir).length, 311);
+    assert.throws(() => verifyPublishedArticles(dir), /Incomplete production blog build/);
+    for (const route of routes) {
+      const fileDir = join(dir, route);
+      mkdirSync(fileDir, { recursive: true });
+      writeFileSync(join(fileDir, 'index.html'), '<html></html>');
+    }
+    assert.equal(missingPublishedArticles(dir).length, 0);
+    assert.doesNotThrow(() => verifyPublishedArticles(dir));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
