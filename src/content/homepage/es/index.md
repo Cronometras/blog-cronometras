@@ -219,7 +219,7 @@ features:
       content: Graba <b class="text-text">vídeo de la operación</b> mientras cronometras. Disponible en cronómetro continuo, frecuencial y máquina.
     - icon: "layers"
       title: Multi Crono
-      content: Hasta <b class="text-text">6 cronómetros simultáneos</b> con identificación por color. Perfecto para estudios de línea de producción.
+      content: <b class="text-text">Cronómetros simultáneos sin un límite fijo de estaciones</b> con identificación por color. Perfecto para estudios de línea de producción.
     - icon: "folder"
       title: Organización por Carpetas
       content: Organiza estudios en <b class="text-text">carpetas jerárquicas</b>. Arrastra y suelta, comparte carpetas con tu equipo.
