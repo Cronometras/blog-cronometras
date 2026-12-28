@@ -11,6 +11,7 @@
 import { getAdminFirestore } from "./firebase-admin";
 import { slugify } from "@/utils/slugify";
 import { resolveArticleImage } from "./articleImages";
+import { addContextualResourceLink } from "./contextualResourceLinks.mjs";
 
 // Type definition for Firestore article
 export interface FirestoreArticle {
@@ -189,7 +190,7 @@ function transformToBlogPost(article: FirestoreArticle, lang: 'es' | 'en'): Blog
     const slug = article.slug
         ? article.slug
         : `${lang}/${slugify(article.topic || title)}`;
-    const processedContent = processCTAs(article.content);
+    const processedContent = processCTAs(addContextualResourceLink(slug, article.content));
 
     return {
         id: `firestore-${article.id}`,
