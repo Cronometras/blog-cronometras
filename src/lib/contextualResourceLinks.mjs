@@ -2,6 +2,30 @@
 // stay untouched, avoiding a live database edit and preserving other content.
 export const WIP_GUIDE = 'https://prodcont.com/recursos/reducir-wip-y-esperas/';
 const links = {
+"es/smed-reduccion-de-tiempos-de-cambio": {
+    "url": "https://prodcont.com/recursos/guia-smed-cambio-rapido/",
+    "para": "Para aplicar SMED en planta, la [guía gratuita de ProdCont para reducir los tiempos de cambio](https://prodcont.com/recursos/guia-smed-cambio-rapido/) incluye una hoja de registro imprimible, ejemplos y comprobaciones de seguridad antes del cambio y del arranque."
+  },
+  "es/smed-tecnica-de-cambio-rapido-de-maquinas": {
+    "url": "https://prodcont.com/recursos/guia-smed-cambio-rapido/",
+    "para": "Para aplicar SMED en planta, la [guía gratuita de ProdCont para reducir los tiempos de cambio](https://prodcont.com/recursos/guia-smed-cambio-rapido/) incluye una hoja de registro imprimible, ejemplos y comprobaciones de seguridad antes del cambio y del arranque."
+  },
+  "es/smed-reduccion-del-tiempo-de-cambio-de-maquina-optimizacion-del-oee-via-ingenieria-de-metodos-y-mtm": {
+    "url": "https://prodcont.com/recursos/guia-smed-cambio-rapido/",
+    "para": "Para aplicar SMED en planta, la [guía gratuita de ProdCont para reducir los tiempos de cambio](https://prodcont.com/recursos/guia-smed-cambio-rapido/) incluye una hoja de registro imprimible, ejemplos y comprobaciones de seguridad antes del cambio y del arranque."
+  },
+  "en/smed-reduction-of-changeover-times": {
+    "url": "https://prodcont.com/recursos/guia-smed-cambio-rapido/",
+    "para": "To apply SMED on the shop floor, ProdCont’s [free practical guide to reducing changeover times (Spanish PDF)](https://prodcont.com/recursos/guia-smed-cambio-rapido/) includes a printable changeover worksheet, worked examples and safety checks before changeover and restart."
+  },
+  "en/smed-quick-changeover-technique": {
+    "url": "https://prodcont.com/recursos/guia-smed-cambio-rapido/",
+    "para": "To apply SMED on the shop floor, ProdCont’s [free practical guide to reducing changeover times (Spanish PDF)](https://prodcont.com/recursos/guia-smed-cambio-rapido/) includes a printable changeover worksheet, worked examples and safety checks before changeover and restart."
+  },
+  "en/smed-changeover-time-reduction-oee-optimization-via-methods-engineering-and-mtm": {
+    "url": "https://prodcont.com/recursos/guia-smed-cambio-rapido/",
+    "para": "To apply SMED on the shop floor, ProdCont’s [free practical guide to reducing changeover times (Spanish PDF)](https://prodcont.com/recursos/guia-smed-cambio-rapido/) includes a printable changeover worksheet, worked examples and safety checks before changeover and restart."
+  },
   "es/balanceo-de-lineas-optimizando-la-eficiencia-en-procesos-de-manufactura": {
     "anchor": "El balanceo busca igualar los tiempos de trabajo",
     "para": "Antes de redistribuir tareas, conviene medir las acumulaciones de trabajo en curso (WIP) y las esperas que aparecen entre estaciones. La [guía gratuita de ProdCont para reducir el WIP y las esperas](https://prodcont.com/recursos/reducir-wip-y-esperas/) incluye una ficha de observación y un registro de interrupciones para realizar este diagnóstico en planta."
@@ -30,7 +54,8 @@ const links = {
 
 export function addContextualResourceLink(slug, content) {
   const entry = Object.hasOwn(links,slug) ? links[slug] : null;
-  if (!entry || content.includes(WIP_GUIDE)) return content;
+  if (!entry || content.includes(entry.url || WIP_GUIDE)) return content;
+  if (!entry.anchor) return content.trimEnd() + '\n\n' + entry.para + '\n';
   const lines = content.split('\n');
   const index = lines.findIndex(line => line.includes(entry.anchor));
   if (index < 0) return content.trimEnd() + '\n\n' + entry.para + '\n';

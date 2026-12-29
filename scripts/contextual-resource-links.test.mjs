@@ -17,3 +17,8 @@ test('contextual link only on selected slugs, localized, anchored and idempotent
   assert.equal(addContextualResourceLink('es/unrelated','original'),'original');
   assert.equal(addContextualResourceLink('__proto__','original'),'original');
 });
+
+test('SMED guide only in selected SMED articles', () => {
+  const url = "https://prodcont.com/recursos/guia-smed-cambio-rapido/";
+  for(const slug of ["es/smed-reduccion-de-tiempos-de-cambio", "es/smed-tecnica-de-cambio-rapido-de-maquinas", "es/smed-reduccion-del-tiempo-de-cambio-de-maquina-optimizacion-del-oee-via-ingenieria-de-metodos-y-mtm", "en/smed-reduction-of-changeover-times", "en/smed-quick-changeover-technique", "en/smed-changeover-time-reduction-oee-optimization-via-methods-engineering-and-mtm"]){ const v=addContextualResourceLink(slug,'# Body'); assert.equal(v.split(url).length,2); assert.equal(addContextualResourceLink(slug,v),v); if(slug.startsWith('en/')) assert.ok(v.includes('Spanish PDF')); }
+});
