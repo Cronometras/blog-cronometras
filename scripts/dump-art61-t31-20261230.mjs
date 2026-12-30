@@ -1,0 +1,13 @@
+import { initializeApp, cert } from "firebase-admin/app";
+import { getFirestore } from "firebase-admin/firestore";
+import { readFileSync, writeFileSync } from "fs";
+const sa = JSON.parse(readFileSync("/home/ubuntu/.hermes/.env.micaot.firebase-sa.json", "utf8"));
+initializeApp({ credential: cert(sa) });
+const db = getFirestore();
+const doc = await db.collection("articulos_blog_muestreo").doc("articulo-61-muestreo-textil-confeccion").get();
+const data = doc.data();
+const out = { id: doc.id, keys: Object.keys(data), topic: data.topic, slug: data.slug, description: data.description, outline: data.outline, keywords: data.keywords, status: data.status, createdAt: String(data.createdAt) };
+writeFileSync("/home/ubuntu/.hermes/cache/scratch/art61-t31-meta.json", JSON.stringify(out, null, 1));
+writeFileSync("/home/ubuntu/.hermes/cache/scratch/art61-t31-content.md", String(data.content || ""));
+if (data._en) writeFileSync("/home/ubuntu/.hermes/cache/scratch/art61-t31-en.md", String(data._en.content_en || ""));
+console.log("meta ok", doc.id, "content_len", String(data.content||"").length, "en", data._en ? String(data._en.content_en||"").length : "none");
